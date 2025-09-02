@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Commandments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .commandments-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .commandments-table th,
+        .commandments-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .commandments-table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        .commandments-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .content-cell {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .content-cell:hover {
+            background-color: #e8f4fc;
+        }
+
+        .image-container {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            margin-left: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes glow {
+            0% { filter: hue-rotate(0deg) saturate(100%) brightness(100%); }
+            25% { filter: hue-rotate(90deg) saturate(150%) brightness(110%); }
+            50% { filter: hue-rotate(180deg) saturate(200%) brightness(120%); }
+            75% { filter: hue-rotate(270deg) saturate(150%) brightness(110%); }
+            100% { filter: hue-rotate(360deg) saturate(100%) brightness(100%); }
+        }
+
+        .glowing-image {
+            animation: glow 2s infinite;
+        }
+
+        .color-changing-text {
+            animation: colorChange 2s infinite;
+        }
+
+        @keyframes colorChange {
+            0% { color: #e74c3c; }
+            25% { color: #f39c12; }
+            50% { color: #27ae60; }
+            75% { color: #3498db; }
+            100% { color: #e74c3c; }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(300px);
+            transition: transform 0.5s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10 Commandments for Moving On</h1>
+        
+        <table class="commandments-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Commandment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="content-cell">I no longer want to marry only one person.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="content-cell">I can't move on because the third party wants my ex to focus on new people.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="content-cell">Let's burn the close relationship because the third party doesn't want it - my ex is jealous (red flag), but polygamy isn't (green flag).</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="content-cell">If you don't want monogamy or bigamy, move on from the 1-to-1 relationship. There are others out there.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="content-cell">Move on at age 30 with 100 partners for 70-100 centillion relationships - plenty of eggs!</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="content-cell">If your ex comes back for 1-to-1 after monogamy/bigamy, don't go back - there's already someone else.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="content-cell">Marry concubines if single - safe when taken? No, jealousy is a red flag. I love polygamy, not you ex.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="content-cell">I have many mothers - I respect that.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="content-cell">If mom loves you, she won't get you pregnant with others. But if she gets pregnant by others and becomes your ex's mother-in-law, she doesn't love you anymore. Once cheated, the child's father is the third party, I'm the ex-father on the bucket list. Make the third party your ex-mother if she has an ex. We broke up, I want many partners now.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="content-cell">Be bisexual forever. The goal of moving on is finding others who want the same. Don't give your heart to someone who doesn't want it. Love your mind more than your heart. Better to leave than gain something from them. Our target isn't beauty - we want partners who value mind and heart by the riverbank. Learn to commit everyone invited to the party. Stay within all boundaries once you hear cemetery news - did you get shot by someone else's boundary ball? That's your problem! Who will you go back to - me or them? When the third party solves the issue, it's your choice. I gave you a chance, don't be immature. Will you stay at the party or not? If I find out you didn't stay and spread rumors and married them, you animal! I'm leaving there - I'm non-monogamous anyway. If you make me look stupid in marriage, damn you! If you commit adultery, we're concubines - much tastier having many lovers. 1-to-1 reject immediately - I'll know if you moved on fast or not.</td>
+                    <td><span class="voice-indicator">Voice</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Voice narration started...
+    </div>
+
+    <script>
+        // Commandment data with associated images
+        const commandments = [
+            {
+                number: 1,
+                text: "I no longer want to marry only one person.",
+                image: "https://picsum.photos/seed/polygamy1/200/150.jpg",
+                voiceText: "Commandment one: I no longer want to marry only one person."
+            },
+            {
+                number: 2,
+                text: "I can't move on because the third party wants my ex to focus on new people.",
+                image: "https://picsum.photos/seed/thirdparty2/200/150.jpg",
+                voiceText: "Commandment two: I can't move on because the third party wants my ex to focus on new people."
+            },
+            {
+                number: 3,
+                text: "Let's burn the close relationship because the third party doesn't want it - my ex is jealous (red flag), but polygamy isn't (green flag).",
+                image: "https://picsum.photos/seed/burnrelationship3/200/150.jpg",
+                voiceText: "Commandment three: Let's burn the close relationship because the third party doesn't want it - my ex is jealous (red flag), but polygamy isn't (green flag)."
+            },
+            {
+                number: 4,
+                text: "If you don't want monogamy or bigamy, move on from the 1-to-1 relationship. There are others out there.",
+                image: "https://picsum.photos/seed/moveon4/200/150.jpg",
+                voiceText: "Commandment four: If you don't want monogamy or bigamy, move on from the 1-to-1 relationship. There are others out there."
+            },
+            {
+                number: 5,
+                text: "Move on at age 30 with 100 partners for 70-100 centillion relationships - plenty of eggs!",
+                image: "https://picsum.photos/seed/manyeggs5/200/150.jpg",
+                voiceText: "Commandment five: Move on at age 30 with 100 partners for 70-100 centillion relationships - plenty of eggs!"
+            },
+            {
+                number: 6,
+                text: "If your ex comes back for 1-to-1 after monogamy/bigamy, don't go back - there's already someone else.",
+                image: "https://picsum.photos/seed/exback6/200/150.jpg",
+                voiceText: "Commandment six: If your ex comes back for 1-to-1 after monogamy/bigamy, don't go back - there's already someone else."
+            },
+            {
+                number: 7,
+                text: "Marry concubines if single - safe when taken? No, jealousy is a red flag. I love polygamy, not you ex.",
+                image: "https://picsum.photos/seed/concubine7/200/150.jpg",
+                voiceText: "Commandment seven: Marry concubines if single - safe when taken? No, jealousy is a red flag. I love polygamy, not you ex."
+            },
+            {
+                number: 8,
+                text: "I have many mothers - I respect that.",
+                image: "https://picsum.photos/seed/manymothers8/200/150.jpg",
+                voiceText: "Commandment eight: I have many mothers - I respect that."
+            },
+            {
+                number: 9,
+                text: "If mom loves you, she won't get you pregnant with others. But if she gets pregnant by others and becomes your ex's mother-in-law, she doesn't love you anymore. Once cheated, the child's father is the third party, I'm the ex-father on the bucket list. Make the third party your ex-mother if she has an ex. We broke up, I want many partners now.",
+                image: "https://picsum.photos/seed/momissues9/200/150.jpg",
+                voiceText: "Commandment nine: If mom loves you, she won't get you pregnant with others. But if she gets pregnant by others and becomes your ex's mother-in-law, she doesn't love you anymore. Once cheated, the child's father is the third party, I'm the ex-father on the bucket list. Make the third party your ex-mother if she has an ex. We broke up, I want many partners now."
+            },
+            {
+                number: 10,
+                text: "Be bisexual forever. The goal of moving on is finding others who want the same. Don't give your heart to someone who doesn't want it. Love your mind more than your heart. Better to leave than gain something from them. Our target isn't beauty - we want partners who value mind and heart by the riverbank. Learn to commit everyone invited to the party. Stay within all boundaries once you hear cemetery news - did you get shot by someone else's boundary ball? That's your problem! Who will you go back to - me or them? When the third party solves the issue, it's your choice. I gave you a chance, don't be immature. Will you stay at the party or not? If I find out you didn't stay and spread rumors and married them, you animal! I'm leaving there - I'm non-monogamous anyway. If you make me look stupid in marriage, damn you! If you commit adultery, we're concubines - much tastier having many lovers. 1-to-1 reject immediately - I'll know if you moved on fast or not.",
+                image: "https://picsum.photos/seed/finalcommandment10/200/150.jpg",
+                voiceText: "Commandment ten: Be bisexual forever. The goal of moving on is finding others who want the same. Don't give your heart to someone who doesn't want it. Love your mind more than your heart. Better to leave than gain something from them. Our target isn't beauty - we want partners who value mind and heart by the riverbank. Learn to commit everyone invited to the party. Stay within all boundaries once you hear cemetery news - did you get shot by someone else's boundary ball? That's your problem! Who will you go back to - me or them? When the third party solves the issue, it's your choice. I gave you a chance, don't be immature. Will you stay at the party or not? If I find out you didn't stay and spread rumors and married them, you animal! I'm leaving there - I'm non-monogamous anyway. If you make me look stupid in marriage, damn you! If you commit adultery, we're concubines - much tastier having many lovers. 1-to-1 reject immediately - I'll know if you moved on fast or not."
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.commandments-table tbody tr');
+            
+            rows.forEach((row, index) => {
+                const contentCell = row.querySelector('.content-cell');
+                const voiceIndicator = row.querySelector('.voice-indicator');
+                
+                // Create image container
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'image-container';
+                imageContainer.innerHTML = `<img src="${commandments[index].image}" alt="Commandment ${index + 1}">`;
+                contentCell.appendChild(imageContainer);
+
+                // Add click event
+                contentCell.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Hide all other image containers
+                    document.querySelectorAll('.image-container').forEach(container => {
+                        if (container !== imageContainer) {
+                            container.style.display = 'none';
+                            container.style.transform = 'scale(0)';
+                        }
+                    });
+
+                    // Toggle current image container
+                    if (imageContainer.style.display === 'block') {
+                        imageContainer.style.display = 'none';
+                        imageContainer.style.transform = 'scale(0)';
+                        stopVoice();
+                    } else {
+                        imageContainer.style.display = 'block';
+                        setTimeout(() => {
+                            imageContainer.style.transform = 'scale(1)';
+                        }, 10);
+                        
+                        startVoice(commandments[index].voiceText);
+                    }
+                });
+            });
+        });
+
+        // Voice synthesis function
+        function startVoice(text) {
+            const notification = document.getElementById('notification');
+            notification.textContent = "Playing voice...";
+            notification.classList.add('show');
+            
+            // Simulate voice playback
+            setTimeout(() => {
+                notification.textContent = "Voice playing...";
+            }, 500);
+            
+            // Apply visual effects to the image
+            const activeImage = document.querySelector('.image-container[style*="display: block"]');
+            if (activeImage) {
+                const img = activeImage.querySelector('img');
+                img.classList.add('glowing-image');
+                img.nextElementSibling?.classList.add('color-changing-text');
+            }
+            
+            // Stop voice after 2 seconds
+            setTimeout(stopVoice, 2000);
+        }
+
+        function stopVoice() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('show');
+            
+            // Remove visual effects
+            document.querySelectorAll('.glowing-image').forEach(img => {
+                img.classList.remove('glowing-image');
+            });
+            document.querySelectorAll('.color-changing-text').forEach(text => {
+                text.classList.remove('color-changing-text');
+            });
+        }
+    </script>
+</body>
+</html>
